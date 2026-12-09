@@ -17,8 +17,25 @@ company you like.
 
 ### 1. Make your own copy
 1. Create a free account at [github.com](https://github.com) and sign in.
-2. Come back to this page and click **Fork** (top right), then **Create fork**.
-   A "fork" is your own copy. Do all the steps below in your copy.
+2. Make your copy. Pick **one**:
+
+   **Option A: private copy (recommended).** Go to
+   [github.com/new/import](https://github.com/new/import). Paste
+   `https://github.com/lejumpp/career-watch` as the old repository's URL,
+   give your copy a name, choose **Private**, and click **Begin import**.
+
+   **Option B: fork.** Come back to this page and click **Fork** (top right),
+   then **Create fork**. This is quicker and has no monthly limit, but a fork
+   is **public**. Anyone can see which companies and job words you watch, and
+   which jobs you were alerted about. That's fine if nobody minds, but not if
+   you're job hunting while employed.
+
+   Do all the steps below in your copy.
+
+A private copy gets 2,000 free GitHub minutes a month. That's enough for most
+setups, but sites that use `js: true` take longer to check and can use it up.
+Running it with Docker (below) is free and keeps everything on your own
+machine.
 
 "Commit changes" is GitHub's name for **Save**. You'll see it in the next step.
 
@@ -47,13 +64,16 @@ Click **Commit changes** when you're done.
 Set up at least one: phone, email, or both.
 
 **Phone:** install the free **ntfy** app (Play Store or App Store), tap **+**,
-and subscribe to a name that is hard to guess, such as `maria-jobs-7f3k9q`.
-This name is your "topic". Anyone who knows it can read your alerts.
+and subscribe to a name that is long and random, at least 20 characters, such
+as `maria-jobs-7f3k9q2x8vd4m1ztb`. This name is your "topic". It works like a
+password: anyone who knows it can read your alerts and send you fake ones.
 
 **Email (Gmail):** turn on 2-Step Verification on your Google account, then go
 to [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords),
 create an app password called "Career Watch", and copy the 16 characters.
-This is not your normal Gmail password.
+This is not your normal Gmail password, but it does give full access to
+that mailbox. Use a separate Gmail account just for sending alerts, and delete
+the app password on that same page if you think it has leaked.
 
 ### 4. Give Career Watch your alert details
 In your copy on GitHub, go to **Settings → Secrets and variables → Actions**.
@@ -67,10 +87,10 @@ Type each name exactly as shown.
 | `EMAIL_PASSWORD` | the 16-character app password     | email      |
 | `EMAIL_TO`       | where to send alerts, if not the same Gmail | optional |
 
-Secrets stay hidden, even though your copy is public.
+GitHub hides secrets, even from you after you save them.
 
 ### 5. Turn it on
-1. Click the **Actions** tab, then the green button to enable workflows.
+1. Click the **Actions** tab. If you see a green button to enable workflows, click it.
 2. Click **Career Watch** on the left. If you see **Enable workflow**, click it.
 3. Click **Run workflow**, then the green **Run workflow** button.
 
@@ -95,6 +115,15 @@ Checks can start a few minutes late. That's normal for GitHub.
 
 Some websites block automated visits or build their pages in unusual ways, so
 Career Watch may not work with every company.
+
+---
+
+## Staying safe
+- Treat links in alerts like any link in an email. They come from the company's
+  website, so a hacked site could put a bad link there.
+- Never put passwords or your ntfy topic in `config.yaml`. Use secrets (step 4)
+  or the `.env` file.
+- Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ---
 

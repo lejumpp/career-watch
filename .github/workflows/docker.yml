@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: [Dockerfile, requirements.txt, career_watch.py]
+  schedule:
+    - cron: "17 4 * * 1"   # weekly rebuild, so the browser gets security updates
   workflow_dispatch:
 
 permissions:
@@ -28,4 +30,6 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64   # arm64 covers Raspberry Pi
           push: true
+          pull: true
+          no-cache: ${{ github.event_name == 'schedule' }}
           tags: ghcr.io/lejumpp/career-watch:latest
