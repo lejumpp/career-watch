@@ -1,4 +1,4 @@
-FROM python:3.13-slim
+FROM python:3.15-slim
 WORKDIR /app
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright DATA_DIR=/data PYTHONUNBUFFERED=1
 COPY requirements.txt .
