@@ -1,0 +1,15 @@
+services:
+  career-watch:
+    image: ghcr.io/lejumpp/career-watch:latest
+    build: .
+    restart: unless-stopped
+    environment:
+      NTFY_TOPIC: ${NTFY_TOPIC:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+      EMAIL_TO: ${EMAIL_TO:-}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - data:/data
+volumes:
+  data:
